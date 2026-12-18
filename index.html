@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIC | Pro Integración Consultoría y Capacitación</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display (Editorial Serif) + Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pic: {
+              navy: '#0D3B66',
+              deep: '#0F4C81',
+              blue: '#1D6FA5',
+              cyan: '#1BA1C2',
+              green: '#5DAE63',
+              lime: '#A4C954',
+              light: '#F4F7FA',
+              slate: '#334155'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Transiciones y animaciones sutiles de aparición al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Estilo de pestañas activas */
+    .service-tab.active {
+      background-color: #0D3B66;
+      color: #FFFFFF;
+      border-color: #0D3B66;
+      box-shadow: 0 10px 20px -5px rgba(13, 59, 102, 0.2);
+    }
+    .service-tab.active i {
+      color: #A4C954;
+    }
+
+    /* Ocultar barra de scroll en pestañas móviles */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-700 bg-white antialiased selection:bg-pic-cyan/20 selection:text-pic-navy">
+
+  <!-- 1. NAVBAR FIJA -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo SVG PIC -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <svg class="w-12 h-12 transition-transform duration-500 group-hover:rotate-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo PIC">
+            <!-- Molinete geométrico de 6 triángulos giratorios fiel al logo PIC -->
+            <!-- Triángulo 1: Verde Lima (Superior derecho) -->
+            <polygon points="54,44 76,20 82,48" fill="#A4C954"/>
+            <!-- Triángulo 2: Verde Esmeralda (Superior) -->
+            <polygon points="48,40 48,8 70,22" fill="#5DAE63"/>
+            <!-- Triángulo 3: Cian / Turquesa (Superior izquierdo) -->
+            <polygon points="44,44 16,28 42,18" fill="#1BA1C2"/>
+            <!-- Triángulo 4: Azul Medio (Izquierdo) -->
+            <polygon points="42,50 10,56 26,34" fill="#1D6FA5"/>
+            <!-- Triángulo 5: Azul Marino Profundo (Inferior izquierdo) -->
+            <polygon points="46,56 24,84 18,58" fill="#23488E"/>
+            <!-- Triángulo 6: Azul Marino Institucional (Inferior) -->
+            <polygon points="52,58 54,90 30,78" fill="#0D3B66"/>
+            <!-- Centro sutil -->
+            <circle cx="49" cy="50" r="3.5" fill="#CBD5E1"/>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-serif text-2xl font-bold tracking-tight text-pic-navy">PIC</span>
+            <span class="text-[10px] font-medium tracking-wider text-pic-deep uppercase mt-0.5">Pro Integración</span>
+            <span class="text-[9px] font-normal text-slate-500">Consultoría y Capacitación</span>
+          </div>
+        </a>
+
+        <!-- Enlaces Desktop -->
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="#inicio" class="text-sm font-medium text-slate-700 hover:text-pic-navy transition-colors">Inicio</a>
+          <a href="#servicios" class="text-sm font-medium text-slate-700 hover:text-pic-navy transition-colors">Servicios</a>
+          <a href="#paquetes" class="text-sm font-medium text-slate-700 hover:text-pic-navy transition-colors">Paquetes</a>
+          <a href="#prioritarios" class="text-sm font-medium text-slate-700 hover:text-pic-navy transition-colors">Prioritarios</a>
+          <a href="#nosotros" class="text-sm font-medium text-slate-700 hover:text-pic-navy transition-colors">Nosotros</a>
+          <a href="#contacto" class="text-sm font-medium text-slate-700 hover:text-pic-navy transition-colors">Contacto</a>
+        </nav>
+
+        <!-- CTA Desktop + Botón Menú Móvil -->
+        <div class="flex items-center gap-4">
+          <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 bg-pic-navy hover:bg-pic-deep text-white text-sm font-medium px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md transition-all duration-200">
+            <span>Solicitar asesoría</span>
+            <i class="fa-solid fa-arrow-right text-xs text-pic-lime"></i>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-lg text-pic-navy hover:bg-pic-light focus:outline-none" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-lg">
+      <div class="px-4 py-4 space-y-2">
+        <a href="#inicio" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-pic-light hover:text-pic-navy">Inicio</a>
+        <a href="#servicios" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-pic-light hover:text-pic-navy">Servicios</a>
+        <a href="#paquetes" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-pic-light hover:text-pic-navy">Paquetes</a>
+        <a href="#prioritarios" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-pic-light hover:text-pic-navy">Prioritarios</a>
+        <a href="#nosotros" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-pic-light hover:text-pic-navy">Nosotros</a>
+        <a href="#contacto" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-pic-light hover:text-pic-navy">Contacto</a>
+        <div class="pt-2">
+          <a href="#contacto" class="mobile-link block w-full text-center bg-pic-navy text-white text-sm font-medium px-5 py-3 rounded-lg">
+            Solicitar asesoría
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-gradient-to-br from-white via-pic-light/60 to-white overflow-hidden">
+      <!-- Elemento decorativo sutil de fondo -->
+      <div class="absolute top-20 right-0 w-96 h-96 bg-pic-cyan/5 rounded-full blur-3xl -z-10"></div>
+      <div class="absolute bottom-0 left-10 w-80 h-80 bg-pic-green/5 rounded-full blur-3xl -z-10"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Columna Izquierda: Copy Principal -->
+          <div class="lg:col-span-7 reveal active">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pic-light border border-pic-cyan/30 mb-6">
+              <span class="w-2 h-2 rounded-full bg-pic-green"></span>
+              <span class="text-xs font-semibold tracking-wide text-pic-navy uppercase">Consultoría en Comercio Exterior y Aduanas</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold text-pic-navy leading-[1.15] tracking-tight mb-6">
+              Soluciones integrales en <span class="text-pic-blue italic font-semibold">comercio exterior</span> y aduanas
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8">
+              Acompañamiento estratégico, técnico y preventivo para empresas que buscan importar, exportar, optimizar su logística internacional y asegurar el estricto cumplimiento normativo y aduanero.
+            </p>
+
+            <!-- Botones CTA -->
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="#servicios" class="inline-flex justify-center items-center gap-2 bg-pic-navy hover:bg-pic-deep text-white font-medium px-7 py-3.5 rounded-lg shadow-md hover:shadow-lg transition-all">
+                <span>Ver servicios</span>
+                <i class="fa-solid fa-layer-group text-sm text-pic-cyan"></i>
+              </a>
+              <a href="#contacto" class="inline-flex justify-center items-center gap-2 bg-white hover:bg-pic-light text-pic-navy border border-slate-300 font-medium px-7 py-3.5 rounded-lg transition-all">
+                <i class="fa-regular fa-calendar-check text-pic-green"></i>
+                <span>Agendar diagnóstico</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Tarjeta Institucional PIC -->
+          <div class="lg:col-span-5 reveal active">
+            <div class="relative bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-pic-navy/5 p-8 sm:p-10">
+              <!-- Barra superior de acento multicolor PIC -->
+              <div class="absolute top-0 left-0 right-0 h-1.5 rounded-t-2xl bg-gradient-to-r from-pic-navy via-pic-cyan to-pic-lime"></div>
+              
+              <!-- Logotipo destacado -->
+              <div class="flex flex-col items-center text-center pb-6 border-b border-slate-100">
+                <svg class="w-24 h-24 mb-4" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="54,44 76,20 82,48" fill="#A4C954"/>
+                  <polygon points="48,40 48,8 70,22" fill="#5DAE63"/>
+                  <polygon points="44,44 16,28 42,18" fill="#1BA1C2"/>
+                  <polygon points="42,50 10,56 26,34" fill="#1D6FA5"/>
+                  <polygon points="46,56 24,84 18,58" fill="#23488E"/>
+                  <polygon points="52,58 54,90 30,78" fill="#0D3B66"/>
+                  <circle cx="49" cy="50" r="3.5" fill="#CBD5E1"/>
+                </svg>
+                <h2 class="font-serif text-3xl font-bold text-pic-navy tracking-tight">PIC</h2>
+                <p class="text-sm font-medium text-pic-deep mt-1">Pro Integración</p>
+                <p class="text-xs text-slate-500">Consultoría y Capacitación</p>
+              </div>
+
+              <!-- Métricas de valor -->
+              <div class="grid grid-cols-3 gap-4 pt-6 text-center">
+                <div class="p-2">
+                  <p class="font-serif text-2xl sm:text-3xl font-bold text-pic-navy">8</p>
+                  <p class="text-[11px] sm:text-xs font-medium text-slate-500 mt-1">Áreas especializadas</p>
+                </div>
+                <div class="p-2 border-x border-slate-100">
+                  <p class="font-serif text-2xl sm:text-3xl font-bold text-pic-cyan">6</p>
+                  <p class="text-[11px] sm:text-xs font-medium text-slate-500 mt-1">Paquetes comerciales</p>
+                </div>
+                <div class="p-2">
+                  <p class="font-serif text-2xl sm:text-3xl font-bold text-pic-green">100%</p>
+                  <p class="text-[11px] sm:text-xs font-medium text-slate-500 mt-1">Enfoque normativo</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN DE ÁREAS DE SERVICIO (8 bloques interactivos con pestañas) -->
+    <section id="servicios" class="py-20 lg:py-24 bg-pic-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Encabezado de sección -->
+        <div class="max-w-3xl mb-12 reveal">
+          <span class="text-xs font-bold tracking-widest text-pic-cyan uppercase">Portafolio Especializado</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pic-navy mt-2 mb-4">
+            Nuestras 8 áreas de servicio
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Seleccione un área para explorar el alcance técnico y operativo de nuestra consultoría.
+          </p>
+        </div>
+
+        <!-- Selector de Pestañas (Scrollable en móvil, grid limpio en escritorio) -->
+        <div class="flex lg:grid lg:grid-cols-4 gap-3 overflow-x-auto no-scrollbar pb-4 mb-8 reveal" id="service-tabs" role="tablist">
+          <button type="button" data-tab="0" class="service-tab active shrink-0 flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-left text-sm font-semibold text-pic-navy transition-all hover:border-pic-cyan">
+            <i class="fa-solid fa-ship text-pic-cyan text-base w-5 text-center"></i>
+            <span>1. Importación</span>
+          </button>
+          <button type="button" data-tab="1" class="service-tab shrink-0 flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-left text-sm font-semibold text-pic-navy transition-all hover:border-pic-cyan">
+            <i class="fa-solid fa-plane-departure text-pic-cyan text-base w-5 text-center"></i>
+            <span>2. Exportación</span>
+          </button>
+          <button type="button" data-tab="2" class="service-tab shrink-0 flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-left text-sm font-semibold text-pic-navy transition-all hover:border-pic-cyan">
+            <i class="fa-solid fa-truck-fast text-pic-cyan text-base w-5 text-center"></i>
+            <span>3. Logística</span>
+          </button>
+          <button type="button" data-tab="3" class="service-tab shrink-0 flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-left text-sm font-semibold text-pic-navy transition-all hover:border-pic-cyan">
+            <i class="fa-solid fa-scale-balanced text-pic-cyan text-base w-5 text-center"></i>
+            <span>4. Asesoría Aduanera</span>
+          </button>
+          <button type="button" data-tab="4" class="service-tab shrink-0 flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-left text-sm font-semibold text-pic-navy transition-all hover:border-pic-cyan">
+            <i class="fa-solid fa-calculator text-pic-cyan text-base w-5 text-center"></i>
+            <span>5. Análisis Financiero</span>
+          </button>
+          <button type="button" data-tab="5" class="service-tab shrink-0 flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-left text-sm font-semibold text-pic-navy transition-all hover:border-pic-cyan">
+            <i class="fa-solid fa-chalkboard-user text-pic-cyan text-base w-5 text-center"></i>
+            <span>6. Capacitación</span>
+          </button>
+          <button type="button" data-tab="6" class="service-tab shrink-0 flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-left text-sm font-semibold text-pic-navy transition-all hover:border-pic-cyan">
+            <i class="fa-solid fa-file-signature text-pic-cyan text-base w-5 text-center"></i>
+            <span>7. Tratados (TLC)</span>
+          </button>
+          <button type="button" data-tab="7" class="service-tab shrink-0 flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-left text-sm font-semibold text-pic-navy transition-all hover:border-pic-cyan">
+            <i class="fa-solid fa-magnifying-glass-chart text-pic-cyan text-base w-5 text-center"></i>
+            <span>8. Auditoría</span>
+          </button>
+        </div>
+
+        <!-- Panel de Contenido Dinámico de la Pestaña Seleccionada -->
+        <div id="service-panel" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-10 transition-all duration-300 reveal">
+          <!-- El contenido se inyecta mediante JavaScript limpio -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN DE PAQUETES COMERCIALES -->
+    <section id="paquetes" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold tracking-widest text-pic-green uppercase">Soluciones Empaquetadas</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pic-navy mt-2 mb-4">
+            Paquetes comerciales
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Diseñados para responder con claridad y agilidad a la etapa actual de su operación internacional.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          
+          <!-- Paquete 1 -->
+          <div class="reveal flex flex-col justify-between bg-white rounded-2xl border border-slate-200 p-7 hover:border-pic-cyan hover:shadow-lg transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-pic-light flex items-center justify-center text-pic-navy mb-5">
+                <i class="fa-solid fa-compass text-lg"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-pic-navy mb-2">Importa desde cero</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                Diagnóstico, proveedor, costos y requisitos para iniciar sus operaciones con certidumbre.
+              </p>
+            </div>
+            <button type="button" onclick="selectPackage('Importa desde cero')" class="w-full py-2.5 px-4 rounded-lg border border-pic-navy text-pic-navy font-medium text-sm hover:bg-pic-navy hover:text-white transition-colors">
+              Cotizar paquete
+            </button>
+          </div>
+
+          <!-- Paquete 2 -->
+          <div class="reveal flex flex-col justify-between bg-white rounded-2xl border border-slate-200 p-7 hover:border-pic-cyan hover:shadow-lg transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-pic-light flex items-center justify-center text-pic-blue mb-5">
+                <i class="fa-solid fa-shield-halved text-lg"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-pic-navy mb-2">Importación segura</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                Revisión documental, regulaciones y logística para reducir riesgos en cada embarque.
+              </p>
+            </div>
+            <button type="button" onclick="selectPackage('Importación segura')" class="w-full py-2.5 px-4 rounded-lg border border-pic-navy text-pic-navy font-medium text-sm hover:bg-pic-navy hover:text-white transition-colors">
+              Cotizar paquete
+            </button>
+          </div>
+
+          <!-- Paquete 3 -->
+          <div class="reveal flex flex-col justify-between bg-white rounded-2xl border border-slate-200 p-7 hover:border-pic-cyan hover:shadow-lg transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-pic-light flex items-center justify-center text-pic-cyan mb-5">
+                <i class="fa-solid fa-earth-americas text-lg"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-pic-navy mb-2">Exporta al mundo</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                Diagnóstico exportador, mercados y compradores para expandir sus ventas al exterior.
+              </p>
+            </div>
+            <button type="button" onclick="selectPackage('Exporta al mundo')" class="w-full py-2.5 px-4 rounded-lg border border-pic-navy text-pic-navy font-medium text-sm hover:bg-pic-navy hover:text-white transition-colors">
+              Cotizar paquete
+            </button>
+          </div>
+
+          <!-- Paquete 4 -->
+          <div class="reveal flex flex-col justify-between bg-white rounded-2xl border border-slate-200 p-7 hover:border-pic-cyan hover:shadow-lg transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-pic-light flex items-center justify-center text-pic-deep mb-5">
+                <i class="fa-solid fa-route text-lg"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-pic-navy mb-2">Optimización logística</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                Análisis de fletes, rutas y costos para maximizar la eficiencia de su cadena de suministro.
+              </p>
+            </div>
+            <button type="button" onclick="selectPackage('Optimización logística')" class="w-full py-2.5 px-4 rounded-lg border border-pic-navy text-pic-navy font-medium text-sm hover:bg-pic-navy hover:text-white transition-colors">
+              Cotizar paquete
+            </button>
+          </div>
+
+          <!-- Paquete 5 (Destacado Recomendado) -->
+          <div class="reveal relative flex flex-col justify-between bg-pic-navy text-white rounded-2xl border border-pic-navy p-7 shadow-xl shadow-pic-navy/15 transform md:-translate-y-2 transition-all duration-300">
+            <div class="absolute -top-3 right-6 bg-pic-green text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+              Recomendado
+            </div>
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-pic-lime mb-5">
+                <i class="fa-solid fa-handshake text-lg"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-white mb-2">Consultoría mensual</h3>
+              <p class="text-sm text-slate-200 leading-relaxed mb-6">
+                Acompañamiento continuo de comercio exterior con soporte estratégico para sus operaciones recurrentes.
+              </p>
+            </div>
+            <button type="button" onclick="selectPackage('Consultoría mensual')" class="w-full py-2.5 px-4 rounded-lg bg-pic-cyan hover:bg-pic-blue text-white font-semibold text-sm transition-colors">
+              Cotizar paquete
+            </button>
+          </div>
+
+          <!-- Paquete 6 -->
+          <div class="reveal flex flex-col justify-between bg-white rounded-2xl border border-slate-200 p-7 hover:border-pic-cyan hover:shadow-lg transition-all duration-300">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-pic-light flex items-center justify-center text-pic-green mb-5">
+                <i class="fa-solid fa-clipboard-check text-lg"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-pic-navy mb-2">Auditoría de comercio exterior</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                Revisión de operaciones y detección de riesgos para fortalecer su cumplimiento aduanero.
+              </p>
+            </div>
+            <button type="button" onclick="selectPackage('Auditoría de comercio exterior')" class="w-full py-2.5 px-4 rounded-lg border border-pic-navy text-pic-navy font-medium text-sm hover:bg-pic-navy hover:text-white transition-colors">
+              Cotizar paquete
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECCIÓN "NUESTROS 5 SERVICIOS PRIORITARIOS" -->
+    <section id="prioritarios" class="py-20 lg:py-24 bg-pic-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Encabezado fijo izquierdo -->
+          <div class="lg:col-span-4 lg:sticky lg:top-28 reveal">
+            <span class="text-xs font-bold tracking-widest text-pic-cyan uppercase">Enfoque Estratégico</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pic-navy mt-2 mb-4">
+              Nuestros 5 servicios prioritarios
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+              Los cinco frentes de mayor impacto inmediato para empresas que buscan certidumbre financiera y operativa desde el primer día.
+            </p>
+            <div class="h-1 w-20 bg-gradient-to-r from-pic-navy via-pic-cyan to-pic-green rounded-full"></div>
+          </div>
+
+          <!-- Lista numerada 01 a 05 -->
+          <div class="lg:col-span-8 space-y-4">
+            
+            <div class="reveal group flex items-start gap-6 bg-white rounded-xl border border-slate-200/80 p-6 hover:border-pic-cyan transition-all">
+              <span class="font-serif text-3xl font-bold text-pic-cyan/80 group-hover:text-pic-navy transition-colors shrink-0">01</span>
+              <div>
+                <h3 class="font-serif text-xl font-bold text-pic-navy mb-1">Estudio de viabilidad de importación</h3>
+                <p class="text-sm text-slate-600">Evaluación técnica, regulatoria y financiera para determinar si realmente conviene importar un producto antes de comprometer capital.</p>
+              </div>
+            </div>
+
+            <div class="reveal group flex items-start gap-6 bg-white rounded-xl border border-slate-200/80 p-6 hover:border-pic-cyan transition-all">
+              <span class="font-serif text-3xl font-bold text-pic-cyan/80 group-hover:text-pic-navy transition-colors shrink-0">02</span>
+              <div>
+                <h3 class="font-serif text-xl font-bold text-pic-navy mb-1">Búsqueda de proveedores internacionales</h3>
+                <p class="text-sm text-slate-600">Investigación, comparación y evaluación rigurosa de fabricantes y proveedores extranjeros confiables.</p>
+              </div>
+            </div>
+
+            <div class="reveal group flex items-start gap-6 bg-white rounded-xl border border-slate-200/80 p-6 hover:border-pic-cyan transition-all">
+              <span class="font-serif text-3xl font-bold text-pic-cyan/80 group-hover:text-pic-navy transition-colors shrink-0">03</span>
+              <div>
+                <h3 class="font-serif text-xl font-bold text-pic-navy mb-1">Cotización integral de importación</h3>
+                <p class="text-sm text-slate-600">Presupuesto estimado completo desde las instalaciones del proveedor hasta el destino final, contemplando fletes e impuestos.</p>
+              </div>
+            </div>
+
+            <div class="reveal group flex items-start gap-6 bg-white rounded-xl border border-slate-200/80 p-6 hover:border-pic-cyan transition-all">
+              <span class="font-serif text-3xl font-bold text-pic-cyan/80 group-hover:text-pic-navy transition-colors shrink-0">04</span>
+              <div>
+                <h3 class="font-serif text-xl font-bold text-pic-navy mb-1">Desarrollo de proyectos de exportación</h3>
+                <p class="text-sm text-slate-600">Acompañamiento a fabricantes y empresas para identificar oportunidades reales en mercados internacionales.</p>
+              </div>
+            </div>
+
+            <div class="reveal group flex items-start gap-6 bg-white rounded-xl border border-slate-200/80 p-6 hover:border-pic-cyan transition-all">
+              <span class="font-serif text-3xl font-bold text-pic-cyan/80 group-hover:text-pic-navy transition-colors shrink-0">05</span>
+              <div>
+                <h3 class="font-serif text-xl font-bold text-pic-navy mb-1">Iguala mensual de asesoría</h3>
+                <p class="text-sm text-slate-600">Acompañamiento continuo y soporte preventivo para el equipo interno en todas sus operaciones de comercio exterior.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN NOSOTROS (Breve institucional) -->
+    <section id="nosotros" class="py-16 lg:py-20 bg-white border-y border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-pic-light flex items-center justify-center text-pic-navy shrink-0">
+              <i class="fa-solid fa-gavel"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-lg font-bold text-pic-navy mb-1">Rigor normativo</h3>
+              <p class="text-sm text-slate-600">Consultoría preventiva y auditoría documental alineada con la legislación aduanera vigente.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-pic-light flex items-center justify-center text-pic-cyan shrink-0">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-lg font-bold text-pic-navy mb-1">Visión financiera</h3>
+              <p class="text-sm text-slate-600">Análisis integral de costos, rentabilidad y optimización logística para proteger sus márgenes.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-pic-light flex items-center justify-center text-pic-green shrink-0">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-lg font-bold text-pic-navy mb-1">Capacitación práctica</h3>
+              <p class="text-sm text-slate-600">Formación directa para equipos de compras, logística y comercio exterior.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECCIÓN DE CONTACTO / COTIZACIÓN -->
+    <section id="contacto" class="py-20 lg:py-24 bg-pic-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Información de contacto editable -->
+          <div class="lg:col-span-5 reveal">
+            <span class="text-xs font-bold tracking-widest text-pic-cyan uppercase">Contacto Directo</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pic-navy mt-2 mb-4">
+              Solicite un diagnóstico o cotización
+            </h2>
+            <p class="text-slate-600 text-base leading-relaxed mb-8">
+              Compártanos brevemente sus necesidades de importación, exportación, auditoría o capacitación y un consultor especialista se pondrá en contacto.
+            </p>
+
+            <div class="space-y-5">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-pic-navy shrink-0">
+                  <i class="fa-regular fa-envelope"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Correo electrónico</p>
+                  <p class="text-sm font-medium text-pic-navy">contacto@pic-consultoria.com</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-pic-cyan shrink-0">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Teléfono / WhatsApp</p>
+                  <p class="text-sm font-medium text-pic-navy">+52 (222) 000 0000</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-pic-green shrink-0">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Ubicación</p>
+                  <p class="text-sm font-medium text-pic-navy">Puebla, México · Atención nacional</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario de contacto funcional -->
+          <div class="lg:col-span-7 reveal">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-10">
+              <form id="contact-form" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="nombre" class="block text-xs font-semibold text-pic-navy uppercase tracking-wider mb-1.5">Nombre completo *</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Laura Martínez" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-pic-cyan focus:ring-2 focus:ring-pic-cyan/20 transition-all">
+                  </div>
+                  <div>
+                    <label for="empresa" class="block text-xs font-semibold text-pic-navy uppercase tracking-wider mb-1.5">Empresa</label>
+                    <input type="text" id="empresa" placeholder="Nombre de su organización" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-pic-cyan focus:ring-2 focus:ring-pic-cyan/20 transition-all">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="correo" class="block text-xs font-semibold text-pic-navy uppercase tracking-wider mb-1.5">Correo electrónico *</label>
+                    <input type="email" id="correo" required placeholder="correo@empresa.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-pic-cyan focus:ring-2 focus:ring-pic-cyan/20 transition-all">
+                  </div>
+                  <div>
+                    <label for="telefono" class="block text-xs font-semibold text-pic-navy uppercase tracking-wider mb-1.5">Teléfono</label>
+                    <input type="tel" id="telefono" placeholder="+52 222 000 0000" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-pic-cyan focus:ring-2 focus:ring-pic-cyan/20 transition-all">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="interes" class="block text-xs font-semibold text-pic-navy uppercase tracking-wider mb-1.5">Servicio o paquete de interés *</label>
+                  <select id="interes" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-pic-cyan focus:ring-2 focus:ring-pic-cyan/20 transition-all">
+                    <option value="">Seleccione una opción...</option>
+                    <optgroup label="Paquetes Comerciales">
+                      <option value="Importa desde cero">Paquete: Importa desde cero</option>
+                      <option value="Importación segura">Paquete: Importación segura</option>
+                      <option value="Exporta al mundo">Paquete: Exporta al mundo</option>
+                      <option value="Optimización logística">Paquete: Optimización logística</option>
+                      <option value="Consultoría mensual">Paquete: Consultoría mensual (Recomendado)</option>
+                      <option value="Auditoría de comercio exterior">Paquete: Auditoría de comercio exterior</option>
+                    </optgroup>
+                    <optgroup label="Áreas Especializadas">
+                      <option value="Servicios de Importación">1. Servicios de Importación</option>
+                      <option value="Servicios de Exportación">2. Servicios de Exportación</option>
+                      <option value="Logística Internacional">3. Logística Internacional</option>
+                      <option value="Asesoría Aduanera y Cumplimiento">4. Asesoría Aduanera y Cumplimiento</option>
+                      <option value="Análisis Financiero y Costos">5. Análisis Financiero y Costos</option>
+                      <option value="Capacitación Empresarial">6. Capacitación Empresarial</option>
+                      <option value="Tratados de Libre Comercio (TLC)">7. Tratados de Libre Comercio (TLC)</option>
+                      <option value="Auditoría de Comercio Exterior">8. Auditoría de Comercio Exterior</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="mensaje" class="block text-xs font-semibold text-pic-navy uppercase tracking-wider mb-1.5">Mensaje *</label>
+                  <textarea id="mensaje" rows="4" required placeholder="Cuéntenos brevemente sobre su operación o requerimiento..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-pic-cyan focus:ring-2 focus:ring-pic-cyan/20 transition-all resize-none"></textarea>
+                </div>
+
+                <!-- Mensaje de error / validación -->
+                <div id="form-error" class="hidden p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  <span>Por favor complete todos los campos obligatorios marcados con *.</span>
+                </div>
+
+                <!-- Mensaje de confirmación visual -->
+                <div id="form-success" class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-pic-green text-lg mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold">¡Solicitud enviada con éxito!</p>
+                    <p class="text-xs text-emerald-700 mt-0.5">Gracias por contactar a PIC. Un consultor revisará su mensaje y le responderá a la brevedad.</p>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full bg-pic-navy hover:bg-pic-deep text-white font-semibold py-3.5 px-6 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                  <span>Enviar solicitud</span>
+                  <i class="fa-solid fa-paper-plane text-xs text-pic-lime"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER CORPORATIVO -->
+  <footer class="bg-pic-navy text-slate-300 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Logo PIC versión clara + resumen -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-white rounded-xl p-1.5">
+              <svg class="w-10 h-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="54,44 76,20 82,48" fill="#A4C954"/>
+                <polygon points="48,40 48,8 70,22" fill="#5DAE63"/>
+                <polygon points="44,44 16,28 42,18" fill="#1BA1C2"/>
+                <polygon points="42,50 10,56 26,34" fill="#1D6FA5"/>
+                <polygon points="46,56 24,84 18,58" fill="#23488E"/>
+                <polygon points="52,58 54,90 30,78" fill="#0D3B66"/>
+                <circle cx="49" cy="50" r="3.5" fill="#CBD5E1"/>
+              </svg>
+            </div>
+            <div class="flex flex-col leading-none">
+              <span class="font-serif text-2xl font-bold text-white tracking-tight">PIC</span>
+              <span class="text-[10px] font-medium tracking-wider text-pic-cyan uppercase mt-0.5">Pro Integración</span>
+              <span class="text-[10px] text-slate-300">Consultoría y Capacitación</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300/90 leading-relaxed max-w-sm">
+            Integramos estrategia operativa, cumplimiento aduanero, logística internacional y capacitación empresarial para impulsar el crecimiento seguro de su negocio en el comercio global.
+          </p>
+        </div>
+
+        <!-- Enlaces rápidos -->
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Navegación</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#inicio" class="hover:text-pic-lime transition-colors">Inicio</a></li>
+            <li><a href="#servicios" class="hover:text-pic-lime transition-colors">Áreas de Servicio</a></li>
+            <li><a href="#paquetes" class="hover:text-pic-lime transition-colors">Paquetes Comerciales</a></li>
+            <li><a href="#prioritarios" class="hover:text-pic-lime transition-colors">Servicios Prioritarios</a></li>
+            <li><a href="#contacto" class="hover:text-pic-lime transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Especialidades -->
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Áreas Clave</h4>
+          <ul class="space-y-2.5 text-sm text-slate-300/90">
+            <li>Importación y Exportación</li>
+            <li>Logística Internacional</li>
+            <li>Cumplimiento Aduanero y TLC</li>
+            <li>Auditoría y Capacitación Empresarial</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 PIC — Pro Integración Consultoría y Capacitación. Todos los derechos reservados.</p>
+        <p class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-pic-green"></span>
+          <span>Comercio Exterior y Aduanas</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts de interactividad -->
+  <script>
+    // Datos de las 8 áreas de servicio
+    const servicesData = [
+      {
+        badge: "Área 01",
+        title: "Servicios de Importación",
+        description: "Acompañamiento integral desde el diagnóstico inicial de viabilidad hasta la coordinación de compras con proveedores extranjeros.",
+        items: [
+          "Asesoría para importar por primera vez",
+          "Diagnóstico de viabilidad de importación",
+          "Cotización en mercados internacionales",
+          "Análisis de costos de importación",
+          "Cálculo de impuestos y contribuciones",
+          "Clasificación arancelaria de mercancías",
+          "Regulaciones y restricciones no arancelarias",
+          "Negociación con proveedores extranjeros",
+          "Coordinación de compras internacionales"
+        ]
+      },
+      {
+        badge: "Área 02",
+        title: "Servicios de Exportación",
+        description: "Estructuramos proyectos de internacionalización para llevar sus productos a nuevos mercados con respaldo documental y estratégico.",
+        items: [
+          "Desarrollo de proyectos de exportación",
+          "Elaboración de cotizaciones de exportación",
+          "Análisis de precios internacionales",
+          "Asesoría sobre requisitos de exportación",
+          "Preparación documental",
+          "Estrategias de internacionalización",
+          "Seguimiento de operaciones comerciales"
+        ]
+      },
+      {
+        badge: "Área 03",
+        title: "Logística Internacional",
+        description: "Coordinación, comparativa y optimización de rutas y fletes para asegurar entregas eficientes y seguras.",
+        items: [
+          "Cotización de fletes internacionales",
+          "Coordinación de transporte marítimo",
+          "Coordinación de transporte aéreo",
+          "Coordinación de transporte terrestre",
+          "Selección de rutas logísticas",
+          "Comparación de proveedores logísticos",
+          "Seguimiento de mercancías",
+          "Asesoría en seguros de transporte",
+          "Optimización de costos logísticos",
+          "Coordinación de entregas internacionales"
+        ]
+      },
+      {
+        badge: "Área 04",
+        title: "Asesoría Aduanera y Cumplimiento",
+        description: "Blindaje preventivo y revisión normativa para minimizar riesgos y asegurar operaciones alineadas con la legislación vigente.",
+        items: [
+          "Orientación sobre legislación aduanera",
+          "Revisión de documentación comercial",
+          "Clasificación arancelaria",
+          "Identificación de regulaciones y restricciones",
+          "Revisión de cumplimiento normativo",
+          "Asesoría sobre Incoterms 2020",
+          "Revisión de pedimentos y documentos aduaneros",
+          "Orientación sobre tratados comerciales",
+          "Asesoría sobre origen de mercancías",
+          "Diagnóstico preventivo de riesgos aduaneros"
+        ]
+      },
+      {
+        badge: "Área 05",
+        title: "Análisis Financiero y Costos",
+        description: "Visibilidad precisa del costo unitario puesto en destino, rentabilidad y oportunidades reales de ahorro.",
+        items: [
+          "Costos integrales de importación",
+          "Determinación del costo unitario de mercancías importadas",
+          "Análisis de rentabilidad de importaciones",
+          "Comparación de proveedores internacionales",
+          "Simulación de escenarios",
+          "Análisis de costos de exportación",
+          "Evaluación de márgenes comerciales",
+          "Presupuestos de operaciones internacionales",
+          "Identificación de oportunidades de ahorro"
+        ]
+      },
+      {
+        badge: "Área 06",
+        title: "Capacitación Empresarial",
+        description: "Programas y talleres prácticos diseñados para fortalecer las competencias de equipos de compras, logística y exportación.",
+        items: [
+          "Cursos de importación desde cero",
+          "Taller de Incoterms 2020",
+          "Documentación de comercio exterior",
+          "Taller de cálculo de costos de importación",
+          "Capacitación para departamentos de compras",
+          "Formación en logística internacional",
+          "Cursos de exportación para fabricantes"
+        ]
+      },
+      {
+        badge: "Área 07",
+        title: "Tratados de Libre Comercio (TLC)",
+        description: "Evaluación técnica de reglas de origen y procesos productivos para aprovechar preferencias arancelarias con seguridad.",
+        items: [
+          "Determinación de origen preferencial y no preferencial",
+          "Evaluación de cumplimiento de reglas de origen",
+          "Análisis de transformación sustancial",
+          "Análisis de cambio de clasificación arancelaria",
+          "Análisis de contenido de valor regional",
+          "Análisis de procesos productivos",
+          "Identificación de insumos originarios y no originarios",
+          "Determinación de acumulación de origen",
+          "Evaluación de operaciones de manufactura",
+          "Certificados de origen para preferencia arancelaria"
+        ]
+      },
+      {
+        badge: "Área 08",
+        title: "Auditoría de Comercio Exterior",
+        description: "Revisión exhaustiva y conciliación documental para detectar inconsistencias y fortalecer el control interno.",
+        items: [
+          "Auditoría de pedimentos y documentos de operaciones",
+          "Revisión de documentos de valor en aduana",
+          "Validación de incrementables y decrementables",
+          "Revisión de manifestaciones de valor",
+          "Verificación de clasificación arancelaria",
+          "Revisión de regulaciones no arancelarias",
+          "Validación de certificados de origen",
+          "Revisión de comprobantes de pago de contribuciones",
+          "Conciliación de pedimentos contra facturas y contabilidad",
+          "Identificación de documentación faltante",
+          "Auditoría de inventarios de comercio exterior",
+          "Auditoría de activos fijos",
+          "Auditoría de programas de fomento"
+        ]
+      }
+    ];
+
+    const servicePanel = document.getElementById('service-panel');
+    const tabButtons = document.querySelectorAll('.service-tab');
+
+    function renderService(index) {
+      const data = servicesData[index];
+      const itemsHtml = data.items.map(item => `
+        <li class="flex items-start gap-3 p-3 rounded-lg bg-pic-light/70 border border-slate-100">
+          <i class="fa-solid fa-check text-pic-green text-sm mt-1 shrink-0"></i>
+          <span class="text-sm text-slate-700 leading-snug">${item}</span>
+        </li>
+      `).join('');
+
+      servicePanel.style.opacity = '0';
+      setTimeout(() => {
+        servicePanel.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-pic-cyan/10 text-pic-deep text-xs font-bold uppercase tracking-wider mb-3">
+                ${data.badge}
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-pic-navy">${data.title}</h3>
+              <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">${data.description}</p>
+            </div>
+            <a href="#contacto" onclick="selectPackage('${data.title}')" class="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-pic-navy hover:text-pic-cyan transition-colors">
+              <span>Consultar esta área</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+          <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${itemsHtml}
+          </ul>
+        `;
+        servicePanel.style.opacity = '1';
+      }, 150);
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderService(Number(btn.dataset.tab));
+      });
+    });
+
+    // Inicializar primera pestaña
+    renderService(0);
+
+    // Preseleccionar paquete o área en el formulario de contacto
+    function selectPackage(value) {
+      const select = document.getElementById('interes');
+      if (select) {
+        select.value = value;
+      }
+      document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Menú móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Validación y confirmación del formulario de contacto
+    const form = document.getElementById('contact-form');
+    const formError = document.getElementById('form-error');
+    const formSuccess = document.getElementById('form-success');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+      const interes = document.getElementById('interes').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!nombre || !correo || !interes || !mensaje) {
+        formError.classList.remove('hidden');
+        formSuccess.classList.add('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+      form.reset();
+    });
+
+    // Animación sutil al hacer scroll (Intersection Observer)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
